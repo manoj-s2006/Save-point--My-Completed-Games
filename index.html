@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10110f" id="theme-color">
+  <meta name="description" content="A personal archive of finished games and the next worlds to explore.">
+  <title>Save Point — My Completed Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Save Point home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>SAVE<span class="wordmark-light">POINT</span></a>
+      <div class="topbar-note"><span class="live-dot"></span> PERSONAL GAME ARCHIVE</div>
+      <a class="top-link" href="#collection">YOUR COLLECTION <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="kicker-line"></span> THE CREDITS ROLLED</p>
+          <h1 id="hero-title">WORLDS<br>CONQUERED<span class="period">.</span></h1>
+          <p class="hero-description">Every final boss. Every last chapter.<br>A record of the games that stayed with you.</p>
+          <a class="hero-cta" href="#collection">EXPLORE YOUR LOG <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-scene" aria-hidden="true">
+          <div class="sun"></div><div class="moon"></div>
+          <div class="mountain mountain-back"></div><div class="mountain mountain-mid"></div><div class="mountain mountain-front"></div>
+          <div class="hero-vignette"></div>
+          <div class="scene-caption">THE JOURNEY IS THE TROPHY</div>
+        </div>
+        <div class="hero-index"><span>PLAYER LOG</span><span>EST. YOUR JOURNEY</span></div>
+      </section>
+
+      <section class="collection" id="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div><p class="section-kicker">THE ARCHIVE</p><h2 id="collection-title">YOUR <span>GREATEST HITS</span></h2></div>
+          <p class="section-aside">A personal record, one<br>adventure at a time.</p>
+        </div>
+
+        <div class="stats-row" aria-label="Collection summary">
+          <div class="stat"><span class="stat-value" id="complete-count">24</span><span class="stat-label">GAMES COMPLETED</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><span class="stat-value" id="remaining-count">0</span><span class="stat-label">STILL IN PROGRESS</span></div>
+          <div class="stat-progress"><div class="progress-meta"><span>THE COLLECTION</span><span id="progress-label">100% COMPLETE</span></div><div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="search" type="search" placeholder="Find a game..." aria-label="Find a game"></label>
+          <div class="filters" role="group" aria-label="Filter games"><button class="filter active" data-filter="all" type="button">ALL GAMES <span id="all-count">24</span></button><button class="filter" data-filter="completed" type="button">COMPLETED</button><button class="filter" data-filter="playing" type="button">IN PROGRESS</button></div>
+          <button id="add-toggle" class="add-toggle" type="button"><span aria-hidden="true">+</span> ADD A GAME</button>
+        </div>
+
+        <div class="library-tools" aria-label="Library tools">
+          <label class="tool-select">GENRE <select id="genre-filter" aria-label="Filter by genre"><option value="all">All genres</option></select></label>
+          <label class="tool-select">PLATFORM <select id="platform-filter" aria-label="Filter by platform"><option value="all">All platforms</option></select></label>
+          <label class="tool-select">SORT BY <select id="sort-by" aria-label="Sort games"><option value="added">Recently added</option><option value="title-asc">Title A–Z</option><option value="title-desc">Title Z–A</option><option value="completed-new">Completion date</option><option value="rating">Rating</option><option value="playtime">Playtime</option></select></label>
+          <button id="import-toggle" class="utility-button" type="button">IMPORT FILE</button>
+          <button id="export-button" class="utility-button" type="button">EXPORT BACKUP</button>
+          <button id="theme-toggle" class="utility-button theme-button" type="button" aria-pressed="false">LIGHT THEME</button>
+          <input id="file-input" type="file" accept=".txt,.csv,.json,.md,.markdown,text/plain,text/csv,application/json,text/markdown" hidden>
+        </div>
+
+        <form class="add-form" id="add-form" hidden>
+          <label for="new-game">Add a title to your log</label>
+          <div class="add-fields">
+            <input id="new-game" name="game" maxlength="100" placeholder="Game title" required>
+            <input id="new-genre" maxlength="40" placeholder="Genre">
+            <input id="new-platform" maxlength="60" placeholder="Platform">
+            <button type="submit">ADD TO LIST <span aria-hidden="true">↗</span></button>
+          </div>
+        </form>
+
+        <section class="import-panel" id="import-panel" hidden aria-labelledby="import-title">
+          <div class="import-top"><div><h3 id="import-title">IMPORT GAME LIST</h3><p>Choose a TXT, CSV, JSON or Markdown file. Review the titles before adding them.</p></div><button id="close-import" class="close-button" type="button" aria-label="Close import">×</button></div>
+          <label class="file-drop" for="file-input"><span class="file-icon" aria-hidden="true">↑</span><span><strong>Choose a file to import</strong><small>Titles already in your collection will be skipped.</small></span><span class="browse-button">BROWSE FILES</span></label>
+          <p id="import-message" class="import-message" role="status"></p>
+          <div id="import-preview-wrap" hidden><div class="preview-heading"><span id="preview-count"></span><button id="confirm-import" type="button" class="import-confirm">ADD TITLES <span aria-hidden="true">↗</span></button></div><ul id="import-preview" class="import-preview"></ul></div>
+        </section>
+
+        <div class="list-heading"><span>TITLE &amp; DETAILS</span><span>STATUS</span><span>EDIT</span></div>
+        <ol class="game-list" id="game-list" aria-live="polite"></ol>
+        <p class="empty-state" id="empty-state" hidden>No games match that search. Try another title or add a game.</p>
+        <div class="list-footer"><span>END OF CURRENT LOG</span><span id="showing-count">SHOWING 24 TITLES</span></div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="wordmark footer-mark" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>SAVE<span class="wordmark-light">POINT</span></a><p>THE NEXT ADVENTURE IS ALWAYS WAITING.</p><a class="back-top" href="#top">BACK TO TOP ↑</a></footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
